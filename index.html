@@ -1,0 +1,1640 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RythuSathi - Smart Agriculture Advisory</title>
+    <meta name="description" content="Smart Agriculture Awareness and Advisory Platform for farmers featuring crop and fertilizer recommendation, Gemini AI disease detection, live weather advisories, mandi market prices, and verified government schemes in 8 Indian languages." />
+    <meta property="og:title" content="RythuSathi - Smart Agriculture Advisory" />
+    <meta property="og:description" content="Smart Agriculture Awareness and Advisory Platform for farmers featuring crop and fertilizer recommendation, Gemini AI disease detection, live weather advisories, mandi market prices, and verified government schemes in 8 Indian languages." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div id="a11yLiveAnnouncer" aria-live="polite" aria-atomic="true" class="sr-only"></div>
+    <div id="appToastBanner" class="app-toast hidden" role="status" aria-live="polite"></div>
+
+    <div class="app-layout">
+      <!-- 1. LEFT SIDEBAR NAVIGATION -->
+      <aside class="app-sidebar" id="appSidebar" role="navigation" aria-label="Main Navigation">
+        <div class="sidebar-header">
+          <div class="sidebar-brand" id="brandHomeBtn" role="button" tabindex="0" aria-label="RythuSathi Home">
+            <div class="brand-icon" aria-hidden="true">🌱</div>
+            <div class="sidebar-brand-text">
+              <h1 class="brand-title">RythuSathi</h1>
+              <p class="brand-sub-badge" data-i18n="appSubTag">Smart Agri Advisory</p>
+            </div>
+          </div>
+          <button type="button" class="sidebar-close-btn" id="closeSidebarBtn" aria-label="Close sidebar">✕</button>
+        </div>
+
+        <nav class="sidebar-menu">
+          <button type="button" class="sidebar-nav-btn" data-nav-view="landing">
+            <span class="sidebar-nav-icon" aria-hidden="true">🏠</span>
+            <span class="sidebar-nav-label" data-i18n="navHome">Home</span>
+          </button>
+
+          <button type="button" class="sidebar-nav-btn active" data-nav-view="dashboard">
+            <span class="sidebar-nav-icon" aria-hidden="true">🌱</span>
+            <span class="sidebar-nav-label" data-i18n="navMyFarm">My Farm</span>
+          </button>
+
+          <button type="button" class="sidebar-nav-btn" data-nav-view="crop-rec">
+            <span class="sidebar-nav-icon" aria-hidden="true">🌾</span>
+            <span class="sidebar-nav-label" data-i18n="srvCrop">Crop Advice</span>
+          </button>
+
+          <button type="button" class="sidebar-nav-btn" data-nav-view="fertilizer">
+            <span class="sidebar-nav-icon" aria-hidden="true">🧪</span>
+            <span class="sidebar-nav-label" data-i18n="srvFert">Fertilizer Recommendation</span>
+          </button>
+
+          <button type="button" class="sidebar-nav-btn" data-nav-view="disease">
+            <span class="sidebar-nav-icon" aria-hidden="true">🦠</span>
+            <span class="sidebar-nav-label" data-i18n="srvDisease">Disease Detection</span>
+          </button>
+
+          <button type="button" class="sidebar-nav-btn" data-nav-view="weather">
+            <span class="sidebar-nav-icon" aria-hidden="true">🌤️</span>
+            <span class="sidebar-nav-label" data-i18n="srvWeather">Weather</span>
+          </button>
+
+          <button type="button" class="sidebar-nav-btn" data-nav-view="market">
+            <span class="sidebar-nav-icon" aria-hidden="true">💰</span>
+            <span class="sidebar-nav-label" data-i18n="srvMarket">Market Prices</span>
+          </button>
+
+          <button type="button" class="sidebar-nav-btn" data-nav-view="schemes">
+            <span class="sidebar-nav-icon" aria-hidden="true">🏛️</span>
+            <span class="sidebar-nav-label" data-i18n="srvSchemes">Government Schemes</span>
+          </button>
+
+          <button type="button" class="sidebar-nav-btn" data-nav-view="calendar">
+            <span class="sidebar-nav-icon" aria-hidden="true">📅</span>
+            <span class="sidebar-nav-label" data-i18n="srvCalendar">Farming Calendar</span>
+          </button>
+
+          <button type="button" class="sidebar-nav-btn" data-nav-view="ai-assistant">
+            <span class="sidebar-nav-icon" aria-hidden="true">🤖</span>
+            <span class="sidebar-nav-label" data-i18n="navAssistant">AI Assistant</span>
+          </button>
+
+          <button type="button" class="sidebar-nav-btn" data-nav-view="alerts">
+            <span class="sidebar-nav-icon" aria-hidden="true">🔔</span>
+            <span class="sidebar-nav-label" data-i18n="navAlerts">Alerts</span>
+            <span class="sidebar-badge hidden" id="sidebarAlertsBadge">0</span>
+          </button>
+
+          <button type="button" class="sidebar-nav-btn" data-nav-view="profile">
+            <span class="sidebar-nav-icon" aria-hidden="true">👤</span>
+            <span class="sidebar-nav-label" data-i18n="navProfile">Profile</span>
+          </button>
+
+          <button type="button" class="sidebar-nav-btn" data-nav-view="contact">
+            <span class="sidebar-nav-icon" aria-hidden="true">📞</span>
+            <span class="sidebar-nav-label" data-i18n="navContact">Contact Us</span>
+          </button>
+
+          <button type="button" class="sidebar-nav-btn" id="sidebarSettingsBtn" aria-label="Settings and Accessibility">
+            <span class="sidebar-nav-icon" aria-hidden="true">⚙️</span>
+            <span class="sidebar-nav-label" data-i18n="navSettings">Settings / Accessibility</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="sidebar-farmer-card" data-nav-view="profile" role="button" tabindex="0" title="View Profile">
+            <img
+              src="/src/assets/images/farmer_profile_avatar_1790341294304.jpg"
+              alt="Farmer portrait"
+              class="sidebar-avatar"
+              referrerpolicy="no-referrer"
+            />
+            <div class="sidebar-farmer-info">
+              <p class="sidebar-farmer-name" id="sidebarFarmerName">Ramesh Reddy</p>
+              <p class="sidebar-farmer-tag" id="sidebarFarmerTag">Karimnagar • 3.5 Ac</p>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+      <!-- 2. MAIN CONTENT CONTAINER -->
+      <div class="app-main-container">
+        <header class="app-header" role="banner">
+          <div class="header-left">
+            <button type="button" class="mobile-hamburger-btn" id="mobileMenuToggle" aria-label="Open navigation sidebar">
+              <span class="hamburger-bar"></span>
+              <span class="hamburger-bar"></span>
+              <span class="hamburger-bar"></span>
+            </button>
+            <div class="header-title-box">
+              <span class="header-eyebrow" data-i18n="appName">RythuSathi</span>
+              <h2 class="header-page-title" id="headerPageTitle" data-i18n="navMyFarm">My Farm</h2>
+            </div>
+          </div>
+
+          <div class="header-actions">
+            <!-- Accessibility Controls -->
+            <div class="a11y-control-wrap">
+              <button type="button" class="a11y-btn" id="a11yDropdownToggle" aria-haspopup="true" aria-expanded="false" title="Accessibility & Voice Controls">
+                <span aria-hidden="true">♿</span>
+                <span class="hidden lg:inline" data-i18n="accessibility">Accessibility</span>
+              </button>
+              <div class="a11y-dropdown" id="a11yDropdownPanel" role="dialog" aria-label="Accessibility Settings">
+                <p class="text-xs font-bold uppercase text-slate-500 tracking-wider mb-1" data-i18n="accessibilityTitle">Accessibility & Voice Controls</p>
+                <button type="button" class="a11y-option-btn" id="a11yReadPageBtn">
+                  <span data-i18n="readPage">🔊 Read Page Aloud</span>
+                </button>
+                <button type="button" class="a11y-option-btn text-red-600" id="a11yStopAudioBtn">
+                  <span data-i18n="stopReading">⏹ Stop Reading</span>
+                </button>
+                <button type="button" class="a11y-option-btn" id="a11yToggleTextSizeBtn">
+                  <span id="a11yTextSizeLabel" data-i18n="increaseText">A+ Increase Text</span>
+                </button>
+                <button type="button" class="a11y-option-btn" id="a11yToggleContrastBtn">
+                  <span data-i18n="highContrast">🌓 High Contrast</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 8-Language Selector -->
+            <div class="language-select-wrap">
+              <label for="languageSelect" class="sr-only">Language</label>
+              <select id="languageSelect" class="language-select" aria-label="Select Language">
+                <option value="en">EN • English</option>
+                <option value="te">తెలుగు • Telugu</option>
+                <option value="hi">हिन्दी • Hindi</option>
+                <option value="ta">தமிழ் • Tamil</option>
+                <option value="kn">ಕನ್ನಡ • Kannada</option>
+                <option value="mr">मराठी • Marathi</option>
+                <option value="ur">اردو • Urdu</option>
+                <option value="bn">বাংলা • Bengali</option>
+              </select>
+            </div>
+
+            <!-- Google Cloud Sign-In / Sync Button -->
+            <button type="button" class="header-auth-btn" id="headerAuthBtn" title="Sync Profile with Google">
+              <span aria-hidden="true">☁️</span>
+              <span class="hidden md:inline" id="headerAuthLabel" data-i18n="signInGoogle">Sign in with Google</span>
+            </button>
+
+            <!-- Alerts Bell -->
+            <button type="button" class="header-icon-btn" data-nav-view="alerts" aria-label="View Alerts" title="Alerts">
+              <span class="text-lg" aria-hidden="true">🔔</span>
+              <span class="header-badge hidden" id="headerAlertsBadge">0</span>
+            </button>
+
+            <!-- Profile Badge -->
+            <button type="button" class="header-profile-btn" data-nav-view="profile" aria-label="Farmer Profile">
+              <img
+                src="/src/assets/images/farmer_profile_avatar_1790341294304.jpg"
+                alt="Farmer portrait"
+                class="header-avatar"
+                referrerpolicy="no-referrer"
+              />
+              <span class="header-farmer-name hidden sm:inline" id="headerFarmerName">Ramesh Reddy</span>
+            </button>
+          </div>
+        </header>
+
+        <main class="app-main" id="mainContent" role="main">
+          <div class="prototype-notice-banner" role="region" aria-label="Platform Information">
+            <div class="flex items-center gap-2">
+              <span class="text-emerald-700 font-bold" aria-hidden="true">🌾</span>
+              <span class="banner-text" data-i18n="prototypeBanner">
+                Connected Smart Agriculture Platform — Live Open-Meteo Weather, Verified Government Schemes & Gemini AI Advisory.
+              </span>
+            </div>
+          </div>
+
+          <!-- ========================================== -->
+          <!-- VIEW: FARMER DASHBOARD                     -->
+          <!-- ========================================== -->
+          <section id="view-dashboard" class="view-section active" aria-labelledby="dashHeading">
+            <div class="farmer-dashboard-header">
+              <div class="farmer-id-block">
+                <img
+                  src="/src/assets/images/farmer_profile_avatar_1790341294304.jpg"
+                  alt="Farmer portrait"
+                  class="farmer-photo-large"
+                  referrerpolicy="no-referrer"
+                />
+                <div>
+                  <h1 class="farmer-welcome-title" id="dashHeading">
+                    <span id="dashGreeting" data-i18n="greetingMorning">Good Morning</span>,
+                    <span id="dashFarmerName">Ramesh Reddy 👋</span>
+                  </h1>
+                  <p class="farmer-welcome-sub" data-i18n="dashboardSubtitle">
+                    Personalized overview for your farm, weather, schemes, and alerts.
+                  </p>
+                </div>
+              </div>
+
+              <div class="farm-metrics-row">
+                <div class="metric-item">
+                  <span class="metric-label" data-i18n="farmSummaryLoc">Location</span>
+                  <span class="metric-val" id="dashSummaryLoc">Karimnagar, Telangana</span>
+                </div>
+                <div class="metric-item">
+                  <span class="metric-label" data-i18n="farmSummaryLand">Land</span>
+                  <span class="metric-val" id="dashSummaryLand">3.5 Acres</span>
+                </div>
+                <div class="metric-item">
+                  <span class="metric-label" data-i18n="farmSummaryCrop">Current Crop</span>
+                  <span class="metric-val" id="dashSummaryCrop">Paddy (MTU 1010)</span>
+                </div>
+                <button type="button" class="btn-secondary text-xs" data-nav-view="profile" data-i18n="editFarmProfile">
+                  Edit Farm Profile
+                </button>
+              </div>
+            </div>
+
+            <!-- Live Snapshot Summary Grid -->
+            <div class="section-header-block flex items-center justify-between flex-wrap gap-2">
+              <div>
+                <h2 class="section-title" data-i18n="todaysAdvisory">Today's Advisory &amp; Live Snapshot</h2>
+                <p class="section-subtitle" data-i18n="todaysAdvisorySub">Real-time weather, matched schemes, market status, and recent activity.</p>
+              </div>
+              <button type="button" class="btn-secondary text-xs" data-nav-view="alerts" data-i18n="viewAll">View All</button>
+            </div>
+
+            <div class="advisory-deck mb-8">
+              <!-- Live Weather Card -->
+              <article class="advisory-item-card" id="dashLiveWeatherCard">
+                <div>
+                  <div class="advisory-card-header">
+                    <span class="advisory-type-tag">🌦 <span data-i18n="srvWeather">Weather</span></span>
+                    <span class="text-xs text-slate-500 font-semibold" id="dashWxMeta">--</span>
+                  </div>
+                  <h3 class="advisory-card-title" id="dashWxTitle">Loading live local weather...</h3>
+                  <p class="advisory-card-desc" id="dashWxDesc">Fetching forecast for your registered district...</p>
+                </div>
+                <div class="advisory-actions-row">
+                  <button type="button" class="btn-listen" data-speak-target="dashWxDesc"><span data-i18n="btnListen">🔊 Listen</span></button>
+                  <button type="button" class="btn-secondary text-xs" data-nav-view="weather" data-i18n="viewDetails">View Details</button>
+                </div>
+              </article>
+
+              <!-- Matched Schemes Card -->
+              <article class="advisory-item-card" id="dashSchemesSummaryCard">
+                <div>
+                  <div class="advisory-card-header">
+                    <span class="advisory-type-tag">🏛️ <span data-i18n="srvSchemes">Government Schemes</span></span>
+                    <span class="text-xs text-emerald-700 font-bold" id="dashSchemesCount">--</span>
+                  </div>
+                  <h3 class="advisory-card-title" id="dashSchemesTitle">Verified Schemes for Your State</h3>
+                  <p class="advisory-card-desc" id="dashSchemesDesc">Checking Central &amp; State scheme eligibility...</p>
+                </div>
+                <div class="advisory-actions-row">
+                  <button type="button" class="btn-listen" data-speak-target="dashSchemesDesc"><span data-i18n="btnListen">🔊 Listen</span></button>
+                  <button type="button" class="btn-primary text-xs" data-nav-view="schemes" data-i18n="btnViewSchemes">View Schemes →</button>
+                </div>
+              </article>
+
+              <!-- Market + Recent Scans/AI Card -->
+              <article class="advisory-item-card" id="dashMarketSummaryCard">
+                <div>
+                  <div class="advisory-card-header">
+                    <span class="advisory-type-tag">💰 <span data-i18n="srvMarket">Market Prices</span></span>
+                    <span class="text-xs text-slate-500 font-semibold" id="dashMarketBadge">--</span>
+                  </div>
+                  <h3 class="advisory-card-title" id="dashMarketTitle">Mandi &amp; Recent Field Activity</h3>
+                  <p class="advisory-card-desc" id="dashMarketDesc">Loading mandi status and recent scans...</p>
+                </div>
+                <div class="advisory-actions-row">
+                  <button type="button" class="btn-listen" data-speak-target="dashMarketDesc"><span data-i18n="btnListen">🔊 Listen</span></button>
+                  <button type="button" class="btn-secondary text-xs" data-nav-view="market" data-i18n="btnCheckRates">Check Rates →</button>
+                </div>
+              </article>
+            </div>
+
+            <!-- Quick Access Cards -->
+            <div class="section-header-block">
+              <h2 class="section-title" data-i18n="quickAccessTitle">Quick Access</h2>
+              <p class="section-subtitle" data-i18n="quickAccessSubtitle">Select an agricultural service for your field.</p>
+            </div>
+
+            <div class="quick-access-grid">
+              <button type="button" class="quick-card" data-nav-view="crop-rec">
+                <div>
+                  <div class="quick-card-icon" aria-hidden="true">🌾</div>
+                  <h3 class="quick-card-title" data-i18n="srvCrop">Crop Advice</h3>
+                  <p class="quick-card-desc" data-i18n="srvCropDesc">Soil, water, and Soil Health Card based crop guidance.</p>
+                </div>
+                <span class="text-xs font-bold text-emerald-800" data-i18n="btnCheckNow">Check Now →</span>
+              </button>
+
+              <button type="button" class="quick-card" data-nav-view="disease">
+                <div>
+                  <div class="quick-card-icon" aria-hidden="true">🦠</div>
+                  <h3 class="quick-card-title" data-i18n="srvDisease">Disease Detection</h3>
+                  <p class="quick-card-desc" data-i18n="srvDiseaseDesc">Upload a crop leaf photo for AI symptom analysis.</p>
+                </div>
+                <span class="text-xs font-bold text-emerald-800" data-i18n="btnCheckNow">Check Now →</span>
+              </button>
+
+              <button type="button" class="quick-card" data-nav-view="fertilizer">
+                <div>
+                  <div class="quick-card-icon" aria-hidden="true">🧪</div>
+                  <h3 class="quick-card-title" data-i18n="srvFert">Fertilizer Recommendation</h3>
+                  <p class="quick-card-desc" data-i18n="srvFertDesc">Stage-wise NPK &amp; micronutrient guidance.</p>
+                </div>
+                <span class="text-xs font-bold text-emerald-800" data-i18n="btnCheckNow">Check Now →</span>
+              </button>
+
+              <button type="button" class="quick-card" data-nav-view="ai-assistant">
+                <div>
+                  <div class="quick-card-icon" aria-hidden="true">🤖</div>
+                  <h3 class="quick-card-title" data-i18n="navAssistant">AI Assistant</h3>
+                  <p class="quick-card-desc" data-i18n="aiSubtitle">Personalized Gemini AI guidance in 8 languages.</p>
+                </div>
+                <span class="text-xs font-bold text-emerald-800" data-i18n="btnCheckNow">Check Now →</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- ========================================== -->
+          <!-- VIEW: LANDING PAGE                         -->
+          <!-- ========================================== -->
+          <section id="view-landing" class="view-section">
+            <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm mb-10">
+              <div class="grid grid-cols-1 lg:grid-cols-12 items-center">
+                <div class="p-8 lg:p-12 lg:col-span-7">
+                  <h1 class="text-4xl lg:text-5xl font-extrabold text-slate-900 leading-tight mb-3" data-i18n="heroTitle">RythuSathi</h1>
+                  <h2 class="text-xl lg:text-2xl font-bold text-emerald-800 mb-4" data-i18n="heroSubtitle">
+                    Smart Agriculture Awareness &amp; Advisory Platform
+                  </h2>
+                  <p class="text-slate-700 text-lg leading-relaxed mb-6 max-w-xl" data-i18n="heroDesc">
+                    Helping farmers make smarter farming decisions with live weather, Gemini AI diagnostics, official government schemes, and mandi market guidance.
+                  </p>
+                  <div class="flex items-center gap-4 flex-wrap">
+                    <button type="button" class="btn-primary btn-large" data-nav-view="dashboard" data-i18n="getStarted">Get Started</button>
+                    <button type="button" class="btn-secondary btn-large" id="exploreFeaturesBtn" data-i18n="exploreFeatures">Explore Features</button>
+                    <button type="button" class="btn-secondary btn-large" data-open-reg="true" data-i18n="regTitle">Create Farmer Profile</button>
+                  </div>
+                </div>
+                <div class="lg:col-span-5 relative h-72 lg:h-full min-h-[340px]">
+                  <img
+                    src="/src/assets/images/hero_farmer_field_1790341257315.jpg"
+                    alt="Indian farmer inspecting crops in a green field"
+                    class="w-full h-full object-cover"
+                    referrerpolicy="no-referrer"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div id="featuresSection" class="section-header-block">
+              <h2 class="section-title" data-i18n="quickAccessTitle">Quick Access</h2>
+              <p class="section-subtitle" data-i18n="quickAccessSubtitle">Select an agricultural service for your field.</p>
+            </div>
+            <div class="quick-access-grid mb-10">
+              <button type="button" class="quick-card" data-nav-view="crop-rec">
+                <div>
+                  <div class="quick-card-icon">🌾</div>
+                  <h3 class="quick-card-title" data-i18n="srvCrop">Crop Advice</h3>
+                  <p class="quick-card-desc" data-i18n="srvCropDesc">Soil, water, and Soil Health Card based crop guidance.</p>
+                </div>
+              </button>
+              <button type="button" class="quick-card" data-nav-view="fertilizer">
+                <div>
+                  <div class="quick-card-icon">🧪</div>
+                  <h3 class="quick-card-title" data-i18n="srvFert">Fertilizer Recommendation</h3>
+                  <p class="quick-card-desc" data-i18n="srvFertDesc">Stage-wise NPK &amp; micronutrient guidance.</p>
+                </div>
+              </button>
+              <button type="button" class="quick-card" data-nav-view="disease">
+                <div>
+                  <div class="quick-card-icon">🦠</div>
+                  <h3 class="quick-card-title" data-i18n="srvDisease">Disease Detection</h3>
+                  <p class="quick-card-desc" data-i18n="srvDiseaseDesc">Upload a crop leaf photo for AI symptom analysis.</p>
+                </div>
+              </button>
+              <button type="button" class="quick-card" data-nav-view="weather">
+                <div>
+                  <div class="quick-card-icon">🌤️</div>
+                  <h3 class="quick-card-title" data-i18n="srvWeather">Weather</h3>
+                  <p class="quick-card-desc" data-i18n="srvWeatherDesc">Live local weather, alerts, and field advisories.</p>
+                </div>
+              </button>
+              <button type="button" class="quick-card" data-nav-view="market">
+                <div>
+                  <div class="quick-card-icon">💰</div>
+                  <h3 class="quick-card-title" data-i18n="srvMarket">Market Prices</h3>
+                  <p class="quick-card-desc" data-i18n="srvMarketDesc">Mandi prices via Agmarknet &amp; official trade links.</p>
+                </div>
+              </button>
+              <button type="button" class="quick-card" data-nav-view="schemes">
+                <div>
+                  <div class="quick-card-icon">🏛️</div>
+                  <h3 class="quick-card-title" data-i18n="srvSchemes">Government Schemes</h3>
+                  <p class="quick-card-desc" data-i18n="srvSchemesDesc">Central &amp; State schemes matched to your farm profile.</p>
+                </div>
+              </button>
+            </div>
+          </section>
+
+          <!-- ========================================== -->
+          <!-- VIEW: CROP RECOMMENDATION                  -->
+          <!-- ========================================== -->
+          <section id="view-crop-rec" class="view-section">
+            <div class="section-header-block">
+              <h1 class="section-title" data-i18n="cropRecTitle">Crop Advice for Your Farm</h1>
+              <p class="section-subtitle" data-i18n="cropRecSubtitle">Select soil type, water source, and optional Soil Health Card values.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+              <div class="lg:col-span-6">
+                <div class="form-card">
+                  <form id="cropRecForm">
+                    <div class="form-grid-2">
+                      <div class="form-group">
+                        <label class="form-label" for="cropRecSoil" data-i18n="labelSoil">Soil Type</label>
+                        <select id="cropRecSoil" class="form-control"></select>
+                      </div>
+                      <div class="form-group">
+                        <label class="form-label" for="cropRecSeason" data-i18n="labelSeason">Season</label>
+                        <select id="cropRecSeason" class="form-control">
+                          <option value="Kharif" selected data-i18n="seasonKharif">Kharif (Monsoon - Jun to Nov)</option>
+                          <option value="Rabi" data-i18n="seasonRabi">Rabi (Winter - Dec to Apr)</option>
+                          <option value="Zaid" data-i18n="seasonZaid">Zaid (Summer - Mar to Jun)</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div class="form-grid-2">
+                      <div class="form-group">
+                        <label class="form-label" for="cropRecWater" data-i18n="labelWater">Water Source / Irrigation</label>
+                        <select id="cropRecWater" class="form-control"></select>
+                      </div>
+                      <div class="form-group">
+                        <label class="form-label" for="cropRecWaterPattern" data-i18n="labelWaterPattern">Water Availability Pattern</label>
+                        <select id="cropRecWaterPattern" class="form-control"></select>
+                      </div>
+                    </div>
+
+                    <div class="form-grid-2">
+                      <div class="form-group">
+                        <label class="form-label" for="cropRecIrrigFreq" data-i18n="labelIrrigFreq">Irrigation Frequency</label>
+                        <select id="cropRecIrrigFreq" class="form-control">
+                          <option value="Regular (every 4-7 days)">Regular (every 4–7 days)</option>
+                          <option value="Moderate (every 10-14 days)">Moderate (every 10–14 days)</option>
+                          <option value="Life-saving / Rain-dependent">Life-saving / Rain-dependent</option>
+                        </select>
+                      </div>
+                      <div class="form-group">
+                        <label class="form-label" for="cropRecSoilMoisture" data-i18n="labelSoilMoisture">Current Soil Moisture</label>
+                        <select id="cropRecSoilMoisture" class="form-control">
+                          <option value="Moist">Moist / Well-hydrated</option>
+                          <option value="Dry">Dry / Pre-sowing</option>
+                          <option value="Waterlogged / Heavy">Wet / Heavy retention</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div class="form-grid-2">
+                      <div class="form-group">
+                        <label class="form-label" for="cropRecPrevCrop" data-i18n="labelPreviousCrop">Previous Crop</label>
+                        <select id="cropRecPrevCrop" class="form-control">
+                          <option value="Red Gram (Legume)" selected data-i18n="prevRedGram">Red Gram (Legume)</option>
+                          <option value="Cotton" data-i18n="prevCotton">Cotton</option>
+                          <option value="Paddy" data-i18n="prevPaddy">Paddy</option>
+                          <option value="Maize" data-i18n="prevMaize">Maize</option>
+                          <option value="Groundnut" data-i18n="prevGroundnut">Groundnut</option>
+                          <option value="Fallow" data-i18n="prevNone">Fallow / First Crop</option>
+                        </select>
+                      </div>
+                      <div class="form-group">
+                        <label class="form-label" for="cropRecLand" data-i18n="labelLandArea">Land Area (Acres)</label>
+                        <input type="number" id="cropRecLand" class="form-control" value="3.5" min="0.25" step="0.25" />
+                      </div>
+                    </div>
+
+                    <!-- Optional Soil Health Card Lab Inputs -->
+                    <details class="shc-details-box mb-5">
+                      <summary class="cursor-pointer font-bold text-sm text-emerald-900" data-i18n="shcLabToggle">
+                        Optional: Soil Health Card Lab Values (pH, EC, N, P, K, OC)
+                      </summary>
+                      <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-3">
+                        <div class="form-group">
+                          <label class="form-label text-xs" for="cropRecPH" data-i18n="labelSoilPH">Soil pH</label>
+                          <input type="number" id="cropRecPH" class="form-control" step="0.1" min="3" max="11" placeholder="e.g. 7.2" />
+                        </div>
+                        <div class="form-group">
+                          <label class="form-label text-xs" for="cropRecEC" data-i18n="labelSoilEC">EC (dS/m)</label>
+                          <input type="number" id="cropRecEC" class="form-control" step="0.1" min="0" placeholder="e.g. 0.4" />
+                        </div>
+                        <div class="form-group">
+                          <label class="form-label text-xs" for="cropRecOC" data-i18n="labelOrganicCarbon">Organic Carbon (%)</label>
+                          <input type="number" id="cropRecOC" class="form-control" step="0.05" min="0" max="5" placeholder="e.g. 0.6" />
+                        </div>
+                        <div class="form-group">
+                          <label class="form-label text-xs" for="cropRecN" data-i18n="labelSoilN">Nitrogen N (kg/ha)</label>
+                          <input type="number" id="cropRecN" class="form-control" min="0" placeholder="e.g. 260" />
+                        </div>
+                        <div class="form-group">
+                          <label class="form-label text-xs" for="cropRecP" data-i18n="labelSoilP">Phosphorus P (kg/ha)</label>
+                          <input type="number" id="cropRecP" class="form-control" min="0" placeholder="e.g. 18" />
+                        </div>
+                        <div class="form-group">
+                          <label class="form-label text-xs" for="cropRecK" data-i18n="labelSoilK">Potassium K (kg/ha)</label>
+                          <input type="number" id="cropRecK" class="form-control" min="0" placeholder="e.g. 220" />
+                        </div>
+                      </div>
+                    </details>
+
+                    <button type="submit" class="btn-primary btn-large w-full" data-i18n="btnGetRecommendation">
+                      Get Crop Recommendation
+                    </button>
+                  </form>
+                </div>
+              </div>
+
+              <div class="lg:col-span-6">
+                <div id="cropRecLoading" class="hidden p-12 text-center bg-white rounded-2xl border border-slate-200">
+                  <span class="spinner w-8 h-8 mb-4"></span>
+                  <p class="text-base font-semibold text-slate-700" data-i18n="loadingRec">Analyzing soil, water pattern, and local weather...</p>
+                </div>
+
+                <div id="cropRecResultCard" class="recommendation-result-box">
+                  <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
+                    <span class="text-sm uppercase font-extrabold text-emerald-800" data-i18n="recommendedCropTitle">🌾 Recommended Crop</span>
+                    <button type="button" class="btn-listen" id="listenCropRecBtn"><span data-i18n="btnListen">🔊 Listen</span></button>
+                  </div>
+
+                  <div class="flex items-center gap-4 mb-4">
+                    <img
+                      src="/src/assets/images/crop_healthy_paddy_1790341282261.jpg"
+                      alt="Recommended crop"
+                      class="w-20 h-20 object-cover rounded-xl border border-emerald-300"
+                      referrerpolicy="no-referrer"
+                    />
+                    <div>
+                      <h3 class="text-2xl font-extrabold text-slate-900" id="recCropName">Paddy (Telangana Sona / MTU 1010)</h3>
+                      <p class="text-sm text-slate-600 mt-1" id="recExpectedYield">28 - 32 Quintals / Acre</p>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4 text-sm">
+                    <div class="p-3 bg-emerald-50 rounded-xl border border-emerald-200">
+                      <p class="text-xs font-bold uppercase text-emerald-900" data-i18n="suitableVarieties">Recommended Varieties</p>
+                      <p class="text-slate-800 font-semibold mt-0.5" id="recVarietiesList">Telangana Sona (RNR-15048), MTU 1010</p>
+                    </div>
+                    <div class="p-3 bg-emerald-50 rounded-xl border border-emerald-200">
+                      <p class="text-xs font-bold uppercase text-emerald-900" data-i18n="growingDurationLabel">Growing Duration</p>
+                      <p class="text-slate-800 font-semibold mt-0.5" id="recDuration">120 - 130 Days</p>
+                    </div>
+                  </div>
+
+                  <div class="mb-3 text-sm">
+                    <p class="font-bold text-slate-900" data-i18n="waterReqLabel">Water Requirement</p>
+                    <p class="text-slate-700" id="recWaterReq"></p>
+                  </div>
+
+                  <div class="mb-3 text-sm">
+                    <p class="font-bold text-slate-900" data-i18n="irrigationPlanLabel">Irrigation Guidance</p>
+                    <p class="text-slate-700" id="recIrrigationAdvice"></p>
+                  </div>
+
+                  <div class="border-t border-emerald-200 pt-3 mb-3">
+                    <h4 class="text-sm font-bold text-slate-900" data-i18n="whyRecTitle">Why this recommendation?</h4>
+                    <ul class="reasons-list" id="recReasonsList"></ul>
+                  </div>
+
+                  <div id="recLabInsightsWrap" class="hidden border-t border-emerald-200 pt-3 mb-3">
+                    <h4 class="text-sm font-bold text-slate-900" data-i18n="labInsightsLabel">Soil Health &amp; Weather Insights</h4>
+                    <ul class="reasons-list" id="recLabInsights"></ul>
+                  </div>
+
+                  <div id="recAlternativesWrap" class="border-t border-emerald-200 pt-3 mb-3">
+                    <h4 class="text-sm font-bold text-slate-900 mb-1" data-i18n="alternativesLabel">Alternative Suitable Crops</h4>
+                    <ul class="space-y-1 text-sm text-slate-700" id="recAlternatives"></ul>
+                  </div>
+
+                  <p class="text-xs text-amber-900 bg-amber-50 border border-amber-200 rounded-lg p-2.5 font-semibold" id="recSoilDisclaimer" data-i18n="soilTestDisclaimer">
+                    Selecting a soil type from a dropdown is NOT a substitute for a laboratory Soil Health Card test.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ========================================== -->
+          <!-- VIEW: FERTILIZER ADVISORY                  -->
+          <!-- ========================================== -->
+          <section id="view-fertilizer" class="view-section">
+            <div class="section-header-block">
+              <h1 class="section-title" data-i18n="fertTitle">Fertilizer Recommendation</h1>
+              <p class="section-subtitle" data-i18n="fertSubtitle">Balanced nutrient advice tailored to crop growth stage and soil values.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+              <div class="lg:col-span-5">
+                <div class="form-card">
+                  <form id="fertilizerForm">
+                    <div class="form-group mb-4">
+                      <label class="form-label" for="fertCrop" data-i18n="labelCrop">Select Crop</label>
+                      <select id="fertCrop" class="form-control">
+                        <option value="Paddy" selected data-i18n="cropPaddy">Paddy (Rice)</option>
+                        <option value="Cotton" data-i18n="cropCotton">Cotton</option>
+                        <option value="Maize" data-i18n="cropMaize">Maize (Corn)</option>
+                        <option value="Chilli" data-i18n="cropChilli">Chilli (Mirchi)</option>
+                        <option value="Groundnut" data-i18n="cropGroundnut">Groundnut</option>
+                        <option value="Turmeric" data-i18n="cropTurmeric">Turmeric</option>
+                        <option value="Red Gram" data-i18n="cropRedGram">Red Gram (Tur)</option>
+                        <option value="Bengal Gram" data-i18n="cropBengalGram">Bengal Gram (Chana)</option>
+                        <option value="Tomato" data-i18n="cropTomato">Tomato</option>
+                        <option value="Soybean" data-i18n="cropSoybean">Soybean</option>
+                      </select>
+                    </div>
+
+                    <div class="form-group mb-4">
+                      <label class="form-label" for="fertStage" data-i18n="labelGrowthStage">Crop Growth Stage</label>
+                      <select id="fertStage" class="form-control">
+                        <option value="Basal / Sowing" data-i18n="stageBasal">Basal / At Planting (Day 0)</option>
+                        <option value="Tillering / Vegetative" selected data-i18n="stageTillering">Tillering / Vegetative (Day 20-35)</option>
+                        <option value="Panicle Initiation" data-i18n="stagePanicle">Panicle Initiation / Grand Growth (Day 45-60)</option>
+                        <option value="Flowering / Fruiting" data-i18n="stageFlowering">Flowering / Fruiting (Day 70-90)</option>
+                      </select>
+                    </div>
+
+                    <details class="shc-details-box mb-5">
+                      <summary class="cursor-pointer font-bold text-sm text-emerald-900" data-i18n="shcLabToggle">
+                        Optional: Soil Health Card Lab Values (pH, N, P, K)
+                      </summary>
+                      <div class="grid grid-cols-2 gap-3 mt-3">
+                        <div class="form-group">
+                          <label class="form-label text-xs" for="fertN" data-i18n="labelSoilN">Nitrogen N (kg/ha)</label>
+                          <input type="number" id="fertN" class="form-control" min="0" placeholder="240" />
+                        </div>
+                        <div class="form-group">
+                          <label class="form-label text-xs" for="fertP" data-i18n="labelSoilP">Phosphorus P (kg/ha)</label>
+                          <input type="number" id="fertP" class="form-control" min="0" placeholder="18" />
+                        </div>
+                        <div class="form-group">
+                          <label class="form-label text-xs" for="fertK" data-i18n="labelSoilK">Potassium K (kg/ha)</label>
+                          <input type="number" id="fertK" class="form-control" min="0" placeholder="210" />
+                        </div>
+                        <div class="form-group">
+                          <label class="form-label text-xs" for="fertPH" data-i18n="labelSoilPH">Soil pH</label>
+                          <input type="number" id="fertPH" class="form-control" step="0.1" min="3" max="11" placeholder="7.2" />
+                        </div>
+                      </div>
+                    </details>
+
+                    <button type="submit" class="btn-primary btn-large w-full" data-i18n="btnGetFertilizer">
+                      Get Fertilizer Advice
+                    </button>
+                  </form>
+                </div>
+              </div>
+
+              <div class="lg:col-span-7">
+                <div id="fertResultCard" class="recommendation-result-box">
+                  <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
+                    <span class="text-sm uppercase font-extrabold text-emerald-800" data-i18n="recommendedNutrientTitle">Recommended Nutrients &amp; Schedule</span>
+                    <button type="button" class="btn-listen" id="listenFertBtn"><span data-i18n="btnListen">🔊 Listen</span></button>
+                  </div>
+
+                  <p class="text-xs font-semibold text-slate-600 mb-3" id="fertShcSummary"></p>
+                  <div class="space-y-3 mb-4" id="fertNutrientsList"></div>
+
+                  <div class="border-t border-emerald-200 pt-3 mb-3">
+                    <h4 class="text-sm font-bold text-slate-900 mb-2" data-i18n="fertWhyTitle">Application Method &amp; Why This Matters</h4>
+                    <ul class="reasons-list text-sm" id="fertBulletsList"></ul>
+                  </div>
+
+                  <p class="text-xs text-slate-600 pt-2 border-t border-slate-200" id="fertDisclaimerText" data-i18n="fertDisclaimer">
+                    General guidance aligned with Agricultural University packages of practices. Verify with your Soil Health Card.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ========================================== -->
+          <!-- VIEW: CROP DISEASE DETECTION               -->
+          <!-- ========================================== -->
+          <section id="view-disease" class="view-section">
+            <div class="section-header-block">
+              <h1 class="section-title" data-i18n="diseaseTitle">Crop Disease &amp; Deficiency Detection</h1>
+              <p class="section-subtitle" data-i18n="diseaseSubtitle">Upload or capture a clear photo of the affected crop leaf for AI inspection.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-8">
+              <div class="lg:col-span-5">
+                <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+                  <input type="file" id="diseaseFileInput" accept="image/jpeg,image/png,image/webp" class="hidden" />
+                  <input type="file" id="diseaseCameraInput" accept="image/*" capture="environment" class="hidden" />
+
+                  <div class="form-group mb-3">
+                    <label class="form-label text-sm" for="diseaseCropSelect" data-i18n="labelSelectCropOptional">Crop Name (Optional — helps accuracy)</label>
+                    <input type="text" id="diseaseCropSelect" class="form-control" placeholder="e.g. Paddy, Cotton, Chilli, Tomato" />
+                  </div>
+
+                  <div class="form-group mb-4">
+                    <label class="form-label text-sm" for="diseaseNotesInput" data-i18n="labelNotesOptional">Observed Symptoms / Notes (Optional)</label>
+                    <textarea id="diseaseNotesInput" class="form-control min-h-[72px]" placeholder="e.g. Yellow streaks on lower leaves for 4 days"></textarea>
+                  </div>
+
+                  <div class="photo-input-options-grid">
+                    <button type="button" class="photo-option-btn" id="btnTriggerCamera">
+                      <span class="text-2xl">📷</span>
+                      <span data-i18n="btnTakePhoto">Take Photo</span>
+                    </button>
+                    <button type="button" class="photo-option-btn" id="btnTriggerUpload">
+                      <span class="text-2xl">🖼</span>
+                      <span data-i18n="btnChooseImage">Choose Image</span>
+                    </button>
+                    <button type="button" class="photo-option-btn" id="btnTriggerSample">
+                      <span class="text-2xl">🌿</span>
+                      <span data-i18n="btnSamplePhoto">Try Sample Leaf</span>
+                    </button>
+                  </div>
+
+                  <div id="diseasePreviewBox" class="hidden border border-slate-200 rounded-xl p-4 mb-4 flex items-center gap-4">
+                    <img id="diseasePreviewImg" src="" alt="Selected leaf preview" class="w-24 h-24 object-cover rounded-lg" />
+                    <div class="flex-1 min-w-0">
+                      <p class="text-sm font-bold text-slate-900 truncate" id="diseaseFileName">leaf_photo.jpg</p>
+                      <button type="button" class="text-xs text-red-600 font-bold hover:underline mt-1" id="btnRemovePhoto" data-i18n="btnRemovePhoto">
+                        ✕ Remove image
+                      </button>
+                    </div>
+                  </div>
+
+                  <div id="diseaseErrorBanner" class="hidden p-3 mb-4 rounded-xl bg-red-50 border border-red-200 text-xs font-semibold text-red-800"></div>
+
+                  <button type="button" id="btnRunDiseaseCheck" class="btn-primary btn-large w-full" disabled data-i18n="btnCheckDisease">
+                    Analyze Leaf Photo
+                  </button>
+                </div>
+              </div>
+
+              <div class="lg:col-span-7">
+                <div id="diseaseLoading" class="hidden p-12 text-center bg-white rounded-2xl border border-slate-200">
+                  <span class="spinner w-8 h-8 mb-4"></span>
+                  <p class="text-base font-semibold text-slate-700" data-i18n="analyzingLeaf">Analyzing leaf symptoms with Gemini Vision AI...</p>
+                </div>
+
+                <div id="diseaseResultCard" class="recommendation-result-box hidden">
+                  <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+                    <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900" id="diseaseCategoryBadge">--</span>
+                    <button type="button" class="btn-listen" id="listenDiseaseBtn"><span data-i18n="btnListen">🔊 Listen</span></button>
+                  </div>
+
+                  <h3 class="text-2xl font-extrabold text-slate-900 mb-2" id="diseaseResultName">--</h3>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-4 text-xs">
+                    <div class="p-2.5 bg-slate-50 rounded-lg border border-slate-200">
+                      <span class="font-bold text-slate-500 block" data-i18n="diseaseCropId">Crop Identified</span>
+                      <strong class="text-slate-900" id="diseaseCropIdentified">--</strong>
+                    </div>
+                    <div class="p-2.5 bg-slate-50 rounded-lg border border-slate-200">
+                      <span class="font-bold text-slate-500 block" data-i18n="diseaseConfidence">Diagnostic Confidence</span>
+                      <strong class="text-slate-900" id="diseaseConfidenceText">--</strong>
+                    </div>
+                    <div class="p-2.5 bg-slate-50 rounded-lg border border-slate-200">
+                      <span class="font-bold text-slate-500 block" data-i18n="diseaseSeverity">Severity Assessment</span>
+                      <strong class="text-slate-900" id="diseaseSeverityText">--</strong>
+                    </div>
+                  </div>
+
+                  <div id="diseaseQualityBox" class="p-3 rounded-xl mb-4 text-xs border">
+                    <strong data-i18n="diseaseImgQuality">Image Quality Check</strong>: <span id="diseaseImgQualityNote"></span>
+                  </div>
+
+                  <div class="space-y-3 text-sm">
+                    <div>
+                      <h4 class="font-bold text-slate-900" data-i18n="whatWeNoticed">Visible Symptoms</h4>
+                      <ul class="list-disc pl-5 text-slate-700 space-y-1 mt-1" id="diseaseSymptomsList"></ul>
+                    </div>
+                    <div>
+                      <h4 class="font-bold text-slate-900" data-i18n="diseaseCauses">Possible Causes</h4>
+                      <ul class="list-disc pl-5 text-slate-700 space-y-1 mt-1" id="diseaseCausesList"></ul>
+                    </div>
+                    <div class="p-3 bg-amber-50 border border-amber-200 rounded-xl">
+                      <h4 class="font-bold text-amber-950" data-i18n="diseaseNutrientNotes">Nutrient Deficiency vs Disease Note</h4>
+                      <p class="text-slate-800 mt-1" id="diseaseNutrientNote"></p>
+                    </div>
+                    <div>
+                      <h4 class="font-bold text-slate-900" data-i18n="whatYouCanDo">Recommended Management Practices</h4>
+                      <ul class="list-disc pl-5 text-slate-700 space-y-1 mt-1" id="diseaseManagementList"></ul>
+                    </div>
+                    <div>
+                      <h4 class="font-bold text-slate-900" data-i18n="preventionTitle">Preventive Measures</h4>
+                      <ul class="list-disc pl-5 text-slate-700 space-y-1 mt-1" id="diseasePreventionList"></ul>
+                    </div>
+                    <div>
+                      <h4 class="font-bold text-slate-900" data-i18n="diseaseNextSteps">Suggested Next Steps</h4>
+                      <ul class="list-disc pl-5 text-slate-700 space-y-1 mt-1" id="diseaseNextStepsList"></ul>
+                    </div>
+                    <div class="p-3 bg-blue-50 border border-blue-200 rounded-xl">
+                      <h4 class="font-bold text-blue-950" data-i18n="diseaseContactExpert">When to Contact an Agricultural Officer / KVK</h4>
+                      <p class="text-slate-800 mt-1" id="diseaseExpertText"></p>
+                    </div>
+                  </div>
+
+                  <p class="text-xs text-slate-600 mt-4 pt-3 border-t border-slate-200 font-semibold" id="diseaseDisclaimerText"></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Scan History -->
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+              <h2 class="text-lg font-bold text-slate-900 mb-3" data-i18n="diseaseHistoryTitle">Recent Leaf Scan History</h2>
+              <div id="diseaseHistoryList" class="space-y-3 text-sm text-slate-600"></div>
+            </div>
+          </section>
+
+          <!-- ========================================== -->
+          <!-- VIEW: LIVE WEATHER                         -->
+          <!-- ========================================== -->
+          <section id="view-weather" class="view-section">
+            <div class="section-header-block flex items-center justify-between flex-wrap gap-3">
+              <div>
+                <h1 class="section-title" data-i18n="weatherTitle">Live Weather for Your Farm</h1>
+                <p class="section-subtitle" data-i18n="weatherSubtitle">Real-time Open-Meteo forecast, farm alerts, and field advisories.</p>
+              </div>
+              <button type="button" class="btn-secondary text-xs" id="refreshWeatherBtn" data-i18n="btnRefreshWeather">
+                ↻ Refresh Live Weather
+              </button>
+            </div>
+
+            <div id="weatherStatusBanner" class="hidden p-3 mb-4 rounded-xl bg-amber-50 border border-amber-200 text-xs font-semibold text-amber-900"></div>
+
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm mb-6">
+              <div class="flex items-center justify-between flex-wrap gap-4 mb-4">
+                <div>
+                  <p class="text-sm font-bold text-emerald-800" id="weatherLocationText">📍 Loading location...</p>
+                  <div class="flex items-baseline gap-3 mt-1">
+                    <span class="text-5xl font-black text-slate-900" id="weatherTempMain">--°C</span>
+                    <span class="text-lg font-bold text-slate-600" id="weatherConditionText">--</span>
+                  </div>
+                  <p class="text-xs text-slate-500 mt-1" id="weatherMetaLine">--</p>
+                </div>
+
+                <div class="flex items-center gap-6 flex-wrap">
+                  <div>
+                    <p class="text-xs text-slate-500 font-bold uppercase" data-i18n="rainChance">Rain Probability</p>
+                    <p class="text-lg font-extrabold text-blue-700" id="weatherRainProb">--%</p>
+                  </div>
+                  <div>
+                    <p class="text-xs text-slate-500 font-bold uppercase" data-i18n="humidity">Humidity</p>
+                    <p class="text-lg font-extrabold text-slate-800" id="weatherHumidity">--%</p>
+                  </div>
+                  <div>
+                    <p class="text-xs text-slate-500 font-bold uppercase" data-i18n="wind">Wind Speed</p>
+                    <p class="text-lg font-extrabold text-slate-800" id="weatherWind">-- km/h</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 4 Practical Farming Advisories -->
+              <div class="p-4 bg-emerald-50 rounded-xl border border-emerald-200">
+                <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+                  <h3 class="text-base font-bold text-emerald-950" data-i18n="farmingAdviceTitle">Actionable Farming Advisories</h3>
+                  <button type="button" class="btn-listen" id="listenWeatherBtn"><span data-i18n="btnListen">🔊 Listen</span></button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm" id="weatherAdviceText">
+                  <div class="bg-white p-3 rounded-lg border border-emerald-100">
+                    <strong class="text-emerald-900" data-i18n="adviceIrrigation">Irrigation</strong>
+                    <p class="text-slate-700 mt-0.5" id="wxAdviceIrrigation">--</p>
+                  </div>
+                  <div class="bg-white p-3 rounded-lg border border-emerald-100">
+                    <strong class="text-emerald-900" data-i18n="adviceSpraying">Spraying</strong>
+                    <p class="text-slate-700 mt-0.5" id="wxAdviceSpraying">--</p>
+                  </div>
+                  <div class="bg-white p-3 rounded-lg border border-emerald-100">
+                    <strong class="text-emerald-900" data-i18n="adviceFertilizer">Fertilizer</strong>
+                    <p class="text-slate-700 mt-0.5" id="wxAdviceFertilizer">--</p>
+                  </div>
+                  <div class="bg-white p-3 rounded-lg border border-emerald-100">
+                    <strong class="text-emerald-900" data-i18n="adviceHarvest">Harvest &amp; Storage</strong>
+                    <p class="text-slate-700 mt-0.5" id="wxAdviceHarvest">--</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="weatherAlertsSection" class="mb-6 hidden">
+              <h2 class="text-lg font-bold text-slate-900 mb-3" data-i18n="weatherAlertsHeading">Active Weather Alerts</h2>
+              <div id="weatherAlertsList" class="space-y-3"></div>
+            </div>
+
+            <h2 class="text-lg font-bold text-slate-900 mb-3" data-i18n="forecast5Day">5-Day Forecast</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3" id="weatherForecastContainer"></div>
+          </section>
+
+          <!-- ========================================== -->
+          <!-- VIEW: MARKET PRICES                        -->
+          <!-- ========================================== -->
+          <section id="view-market" class="view-section">
+            <div class="section-header-block">
+              <h1 class="section-title" data-i18n="marketTitle">Mandi Market Prices</h1>
+              <p class="section-subtitle" data-i18n="marketSubtitle">Filter by crop, state, district, and market yard.</p>
+            </div>
+
+            <div id="marketStatusBanner" class="p-4 rounded-xl border mb-5 text-sm">
+              <div class="flex items-center justify-between flex-wrap gap-2 mb-1">
+                <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full" id="marketLiveStatusPill">--</span>
+                <span class="text-xs text-slate-500" id="marketFetchedAtText"></span>
+              </div>
+              <p id="marketStatusNotice" class="text-slate-800"></p>
+              <div class="flex items-center gap-3 flex-wrap mt-2 text-xs" id="marketOfficialLinks"></div>
+            </div>
+
+            <p class="text-sm font-bold text-slate-700 mb-2" data-i18n="selectYourCrop">Quick Select Crop:</p>
+            <div class="crop-selector-chips">
+              <button type="button" class="crop-chip-btn active" data-crop-filter="Paddy">🌾 Paddy</button>
+              <button type="button" class="crop-chip-btn" data-crop-filter="Cotton">🌱 Cotton</button>
+              <button type="button" class="crop-chip-btn" data-crop-filter="Chilli">🌶 Chilli</button>
+              <button type="button" class="crop-chip-btn" data-crop-filter="Maize">🌽 Maize</button>
+              <button type="button" class="crop-chip-btn" data-crop-filter="Red Gram">🥣 Red Gram</button>
+              <button type="button" class="crop-chip-btn" data-crop-filter="Turmeric">🟡 Turmeric</button>
+              <button type="button" class="crop-chip-btn" data-crop-filter="Groundnut">🥜 Groundnut</button>
+            </div>
+
+            <form id="marketFilterForm" class="form-card mb-6">
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
+                <div class="form-group">
+                  <label class="form-label text-xs" for="marketCropInput" data-i18n="labelCrop">Select Crop</label>
+                  <input type="text" id="marketCropInput" class="form-control" placeholder="e.g. Paddy, Cotton" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label text-xs" for="marketStateInput" data-i18n="filterState">State</label>
+                  <input type="text" id="marketStateInput" class="form-control" value="Telangana" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label text-xs" for="marketDistrictInput" data-i18n="filterDistrict">District</label>
+                  <input type="text" id="marketDistrictInput" class="form-control" placeholder="All districts" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label text-xs" for="marketYardInput" data-i18n="filterMarketYard">Market Yard</label>
+                  <input type="text" id="marketYardInput" class="form-control" placeholder="All yards" />
+                </div>
+                <button type="submit" class="btn-primary w-full" data-i18n="btnApplyFilter">Search Mandi Prices</button>
+              </div>
+            </form>
+
+            <div class="market-price-card">
+              <div class="flex items-center justify-between flex-wrap gap-4 mb-4">
+                <div>
+                  <span class="text-xs uppercase font-extrabold text-slate-500" data-i18n="selectedCropLabel">Selected Crop</span>
+                  <h3 class="text-2xl font-extrabold text-slate-900" id="marketCropSelectedTitle">--</h3>
+                  <p class="text-sm text-slate-600 mt-0.5" id="marketLocationText">--</p>
+                </div>
+                <div class="text-right">
+                  <span class="text-xs uppercase font-extrabold text-slate-500" data-i18n="modalPriceLabel">Modal Price</span>
+                  <div class="price-big-display" id="marketPriceBig">--</div>
+                  <span class="text-xs font-semibold text-slate-600" id="marketMinMaxRange">--</span>
+                </div>
+              </div>
+              <div class="flex items-center justify-between pt-3 border-t border-slate-200 flex-wrap gap-3">
+                <button type="button" class="btn-listen" id="listenMarketBtn"><span data-i18n="btnListen">🔊 Listen</span></button>
+                <span class="text-xs text-slate-500" data-i18n="priceTrendNote">Wholesale prices per Quintal (100 kg).</span>
+              </div>
+            </div>
+
+            <div id="marketRecordsList" class="space-y-3"></div>
+          </section>
+
+          <!-- ========================================== -->
+          <!-- VIEW: GOVERNMENT SCHEMES                   -->
+          <!-- ========================================== -->
+          <section id="view-schemes" class="view-section">
+            <div class="section-header-block flex items-center justify-between flex-wrap gap-3">
+              <div>
+                <h1 class="section-title" data-i18n="schemesTitle">Government Schemes Discovery</h1>
+                <p class="section-subtitle" data-i18n="schemesSubtitle">Verified Central &amp; State assistance matched to your farmer profile.</p>
+              </div>
+              <button type="button" class="btn-secondary text-xs" id="btnSyncSchemes" data-i18n="btnVerifySchemes">
+                ↻ Verify &amp; Sync Schemes
+              </button>
+            </div>
+
+            <!-- Sync Metadata & Stale Warning -->
+            <div class="bg-white border border-slate-200 rounded-xl p-4 mb-4 flex items-center justify-between flex-wrap gap-2 text-xs">
+              <div>
+                <strong data-i18n="schemeSyncStatus">Verification Status</strong>:
+                <span id="schemeSyncMetaText" class="text-slate-700">--</span>
+              </div>
+              <span id="schemeCountBadge" class="font-bold text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-full"></span>
+            </div>
+
+            <div id="schemeStaleBanner" class="hidden p-3 mb-4 rounded-xl bg-amber-50 border border-amber-300 text-xs font-semibold text-amber-950"></div>
+
+            <!-- Filters -->
+            <div class="flex items-center gap-3 flex-wrap mb-5">
+              <div class="flex items-center gap-2">
+                <label class="text-xs font-bold text-slate-600" for="schemeEligFilter" data-i18n="filterEligibility">Eligibility Filter</label>
+                <select id="schemeEligFilter" class="form-control py-1.5 min-h-[40px] text-xs w-auto">
+                  <option value="all" data-i18n="filterAll">All</option>
+                  <option value="Likely Eligible" data-i18n="eligLikely">Likely Eligible</option>
+                  <option value="Additional Verification Required" data-i18n="eligVerify">Additional Verification Required</option>
+                  <option value="Not Eligible" data-i18n="eligNotEligible">Not Eligible</option>
+                </select>
+              </div>
+              <div class="flex items-center gap-2">
+                <label class="text-xs font-bold text-slate-600" for="schemeLevelFilter" data-i18n="filterLevel">Government Level</label>
+                <select id="schemeLevelFilter" class="form-control py-1.5 min-h-[40px] text-xs w-auto">
+                  <option value="all" data-i18n="filterAll">All</option>
+                  <option value="Central">Central</option>
+                  <option value="State">State</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="quick-access-grid" id="schemesCardsContainer"></div>
+          </section>
+
+          <!-- ========================================== -->
+          <!-- VIEW: FARMING CALENDAR                     -->
+          <!-- ========================================== -->
+          <section id="view-calendar" class="view-section">
+            <div class="section-header-block">
+              <h1 class="section-title" data-i18n="calendarTitle">My Farming Calendar</h1>
+              <p class="section-subtitle" data-i18n="calendarSubtitle">Track important seasonal farming activities.</p>
+            </div>
+
+            <div class="p-6 bg-amber-50/80 border-2 border-amber-300 rounded-2xl mb-6 shadow-sm">
+              <div class="flex items-center justify-between mb-2 flex-wrap gap-2">
+                <span class="text-xs uppercase font-extrabold text-amber-900 bg-amber-200 px-2.5 py-0.5 rounded" data-i18n="thisWeek">This Week's Activity</span>
+                <span class="text-xs font-bold text-amber-900" data-i18n="currentStageLabel">Current Stage: Tillering</span>
+              </div>
+              <h3 class="text-xl font-extrabold text-slate-900 mb-1" data-i18n="calSpotlightTitle">Active Tillering &amp; Urea Top-Dressing</h3>
+              <p class="text-sm text-slate-700 leading-relaxed mb-3" data-i18n="calSpotlightDesc">
+                Broadcast split Urea on moist soil after checking the weather forecast. Maintain shallow water.
+              </p>
+              <button type="button" class="btn-listen" id="listenCalendarBtn"><span data-i18n="btnListen">🔊 Listen</span></button>
+            </div>
+
+            <div class="space-y-4" id="calendarTimelineList"></div>
+          </section>
+
+          <!-- ========================================== -->
+          <!-- VIEW: CENTRALIZED ALERTS                   -->
+          <!-- ========================================== -->
+          <section id="view-alerts" class="view-section">
+            <div class="section-header-block flex items-center justify-between flex-wrap gap-2">
+              <div>
+                <h1 class="section-title" data-i18n="alertsTitle">Centralized Farm Alerts &amp; Updates</h1>
+                <p class="section-subtitle" data-i18n="alertsSubtitle">Live weather alerts, scheme verification updates, and market advisories.</p>
+              </div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <button type="button" class="btn-secondary text-xs" id="refreshAlertsBtn" data-i18n="btnRefreshAlerts">↻ Refresh Alerts</button>
+                <button type="button" class="btn-secondary text-xs" id="markAllAlertsBtn" data-i18n="markAllRead">Mark All as Read</button>
+              </div>
+            </div>
+
+            <div id="alertsSyncMeta" class="bg-white border border-slate-200 rounded-xl p-3 mb-4 text-xs text-slate-600"></div>
+
+            <!-- Notification Preferences -->
+            <div class="bg-white border border-slate-200 rounded-xl p-4 mb-6">
+              <p class="text-xs font-bold uppercase text-slate-600 mb-2" data-i18n="prefsHeading">Notification Preferences</p>
+              <div class="flex items-center gap-4 flex-wrap text-sm">
+                <label class="inline-flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" id="prefNotifyWeather" checked /> <span data-i18n="prefWeather">Weather Alerts</span>
+                </label>
+                <label class="inline-flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" id="prefNotifySchemes" checked /> <span data-i18n="prefSchemes">Scheme Deadlines &amp; Sync</span>
+                </label>
+                <label class="inline-flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" id="prefNotifyMarket" checked /> <span data-i18n="prefMarket">Mandi Price Alerts</span>
+                </label>
+                <label class="inline-flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" id="prefNotifyDisease" checked /> <span data-i18n="prefDisease">Disease Advisories</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="alerts-list-wrapper" id="alertsListContainer"></div>
+          </section>
+
+          <!-- ========================================== -->
+          <!-- VIEW: AI ASSISTANT                         -->
+          <!-- ========================================== -->
+          <section id="view-ai-assistant" class="view-section">
+            <div class="section-header-block text-center max-w-2xl mx-auto mb-5">
+              <h1 class="section-title text-3xl" data-i18n="aiHeader">How can I help your farm?</h1>
+              <p class="section-subtitle" data-i18n="aiSubtitle">Personalized Gemini AI guidance based on your profile, weather, schemes, and market feeds.</p>
+              <p class="text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 inline-block px-3 py-1 rounded-full mt-2" id="aiProfileBadge"></p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-xl mx-auto mb-5">
+              <button type="button" class="btn-voice-mic" id="mainVoiceAskBtn">
+                <span class="text-xl">🎤</span>
+                <span data-i18n="btnSpeak">Speak</span>
+              </button>
+              <button type="button" class="btn-secondary font-bold" id="focusAiInputBtn">
+                <span class="text-xl">⌨</span>
+                <span data-i18n="btnType">Type</span>
+              </button>
+              <button type="button" class="btn-secondary font-bold" data-nav-view="disease">
+                <span class="text-xl">📷</span>
+                <span data-i18n="btnPhoto">Upload Photo</span>
+              </button>
+            </div>
+
+            <div id="aiListeningBanner" class="voice-listening-banner max-w-2xl mx-auto hidden" role="status">
+              <span class="spinner w-4 h-4"></span>
+              <span data-i18n="listeningPrompt">Listening... Please speak your farming question now</span>
+            </div>
+
+            <div id="aiErrorBanner" class="max-w-2xl mx-auto hidden p-3 mb-4 rounded-xl bg-amber-50 border border-amber-300 text-xs font-semibold text-amber-950"></div>
+
+            <div class="bg-white border border-slate-200 rounded-2xl shadow-sm max-w-2xl mx-auto overflow-hidden">
+              <div class="p-6 h-[420px] overflow-y-auto flex flex-col gap-3" id="mainChatMessagesBox"></div>
+
+              <div class="p-3 bg-slate-50 border-t border-slate-100 flex items-center gap-2 overflow-x-auto">
+                <span class="text-xs font-bold text-slate-500 whitespace-nowrap" data-i18n="chatTryLabel">Try asking:</span>
+                <button type="button" class="text-xs text-emerald-800 bg-white border border-emerald-300 rounded-full px-3 py-1 font-semibold whitespace-nowrap quick-q-btn" data-i18n="qSoilSuitable">
+                  Which crop suits my soil and water availability?
+                </button>
+                <button type="button" class="text-xs text-emerald-800 bg-white border border-emerald-300 rounded-full px-3 py-1 font-semibold whitespace-nowrap quick-q-btn" data-i18n="qFertilizerUse">
+                  What fertilizer should I apply this week?
+                </button>
+                <button type="button" class="text-xs text-emerald-800 bg-white border border-emerald-300 rounded-full px-3 py-1 font-semibold whitespace-nowrap quick-q-btn" data-i18n="qChilliPrice">
+                  Which government schemes can I apply for right now?
+                </button>
+              </div>
+
+              <form id="mainChatForm" class="p-4 border-t border-slate-200 flex items-center gap-2">
+                <button type="button" class="text-slate-500 hover:text-emerald-700 text-xl p-2" id="mainChatMicBtn" title="Speak question">🎤</button>
+                <input
+                  type="text"
+                  id="aiMainInput"
+                  class="form-control"
+                  placeholder="Type your farming question or tap Speak..."
+                  data-i18n-placeholder="aiInputPlaceholder"
+                  autocomplete="off"
+                />
+                <button type="submit" class="btn-primary" data-i18n="btnSend">Send</button>
+              </form>
+            </div>
+          </section>
+
+          <!-- ========================================== -->
+          <!-- VIEW: FARMER PROFILE                       -->
+          <!-- ========================================== -->
+          <section id="view-profile" class="view-section">
+            <div class="section-header-block">
+              <h1 class="section-title" data-i18n="navProfile">Profile</h1>
+              <p class="section-subtitle" data-i18n="profileSubtitle">Your farm profile personalizes crop advice, scheme matching, weather alerts, and AI answers.</p>
+            </div>
+
+            <div class="form-card max-w-2xl mx-auto">
+              <!-- Cloud Account Bar -->
+              <div class="p-4 bg-emerald-50 border border-emerald-200 rounded-xl mb-5 flex items-center justify-between flex-wrap gap-3">
+                <div class="text-sm">
+                  <p class="font-bold text-emerald-950" id="profileAuthStatus">Local Profile Mode</p>
+                  <p class="text-xs text-emerald-800" id="profileAuthEmail">Sign in with Google to save profile, scans &amp; AI chat across devices.</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button type="button" class="btn-primary text-xs py-2 px-3 min-h-[38px]" id="profileGoogleSignInBtn" data-i18n="signInGoogle">Sign in with Google</button>
+                  <button type="button" class="btn-secondary text-xs py-2 px-3 min-h-[38px] hidden" id="profileGoogleSignOutBtn" data-i18n="navLogout">Sign Out</button>
+                </div>
+              </div>
+
+              <div id="profileSaveMsg" class="hidden p-3 bg-emerald-100 text-emerald-900 font-bold rounded-lg text-xs mb-4" data-i18n="profileSavedSuccess">
+                ✓ Profile saved! Advisories, schemes, and weather updated.
+              </div>
+
+              <form id="editProfileForm">
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label class="form-label" for="profName" data-i18n="labelFullName">Full Name</label>
+                    <input type="text" id="profName" class="form-control" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="profCategory" data-i18n="labelFarmerCategory">Farmer Category</label>
+                    <select id="profCategory" class="form-control"></select>
+                  </div>
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label class="form-label" for="profMobile" data-i18n="labelMobile">Mobile Number</label>
+                    <input type="tel" id="profMobile" class="form-control" placeholder="e.g. 9848012345" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="profEmail" data-i18n="labelEmail">Email Address</label>
+                    <input type="email" id="profEmail" class="form-control" placeholder="farmer@example.com" />
+                  </div>
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label class="form-label" for="profState" data-i18n="labelState">State</label>
+                    <input type="text" id="profState" class="form-control" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="profDistrict" data-i18n="labelDistrict">District</label>
+                    <input type="text" id="profDistrict" class="form-control" required />
+                  </div>
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label class="form-label" for="profMandal" data-i18n="labelMandal">Mandal / Taluk</label>
+                    <input type="text" id="profMandal" class="form-control" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="profVillage" data-i18n="labelVillage">Village</label>
+                    <input type="text" id="profVillage" class="form-control" />
+                  </div>
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label class="form-label" for="profLand" data-i18n="labelLandArea">Land Area (Acres)</label>
+                    <input type="number" id="profLand" class="form-control" step="0.25" min="0" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="profSoil" data-i18n="labelSoil">Soil Type</label>
+                    <select id="profSoil" class="form-control"></select>
+                  </div>
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label class="form-label" for="profCrop" data-i18n="farmSummaryCrop">Current Crop</label>
+                    <input type="text" id="profCrop" class="form-control" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="profIrrig" data-i18n="labelWater">Water Source / Irrigation</label>
+                    <select id="profIrrig" class="form-control"></select>
+                  </div>
+                </div>
+
+                <div class="form-grid-2 mb-6">
+                  <div class="form-group">
+                    <label class="form-label" for="profWaterPattern" data-i18n="labelWaterPattern">Water Availability Pattern</label>
+                    <select id="profWaterPattern" class="form-control"></select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="profActivities" data-i18n="labelActivities">Agricultural Activities</label>
+                    <input type="text" id="profActivities" class="form-control" placeholder="Crop Cultivation, Dairy, Horticulture" />
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-3 flex-wrap">
+                  <button type="submit" class="btn-primary" data-i18n="btnSaveChanges">Save Profile</button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <!-- ========================================== -->
+          <!-- VIEW: CONTACT US & ADMIN ENQUIRIES         -->
+          <!-- ========================================== -->
+          <section id="view-contact" class="view-section">
+            <div class="section-header-block">
+              <h1 class="section-title" data-i18n="contactTitle">Contact Us &amp; Farmer Support</h1>
+              <p class="section-subtitle" data-i18n="contactSubtitle">Reach RythuSathi support, access official agricultural helplines, or browse FAQs.</p>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm mb-6">
+              <h2 class="text-lg font-bold text-emerald-950 mb-1" data-i18n="aboutTitle">About RythuSathi</h2>
+              <p class="text-sm text-slate-700 leading-relaxed" data-i18n="aboutDesc">
+                RythuSathi empowers Indian farmers with real-time meteorological advisories, verified Central and State scheme eligibility discovery, Soil Health Card nutrient planning, and multilingual AI diagnostics.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-8">
+              <div class="lg:col-span-7">
+                <div class="form-card">
+                  <h2 class="text-lg font-bold text-slate-900 mb-4" data-i18n="contactFormTitle">Send an Enquiry or Feedback</h2>
+                  <div id="contactFormFeedback" class="hidden p-3 mb-4 rounded-xl text-xs font-semibold"></div>
+                  <form id="contactForm" class="space-y-4">
+                    <div class="form-grid-2 mb-0">
+                      <div class="form-group">
+                        <label class="form-label" for="contactName" data-i18n="contactName">Your Name</label>
+                        <input type="text" id="contactName" class="form-control" required maxlength="120" />
+                      </div>
+                      <div class="form-group">
+                        <label class="form-label" for="contactCategory" data-i18n="contactCategory">Enquiry Category</label>
+                        <select id="contactCategory" class="form-control">
+                          <option value="General Enquiry">General Enquiry</option>
+                          <option value="Government Scheme Help">Government Scheme Help</option>
+                          <option value="Crop / Soil Advisory">Crop / Soil Advisory</option>
+                          <option value="Technical Feedback">Technical Feedback</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div class="form-grid-2 mb-0">
+                      <div class="form-group">
+                        <label class="form-label" for="contactEmail" data-i18n="contactEmail">Email Address</label>
+                        <input type="email" id="contactEmail" class="form-control" placeholder="name@example.com" />
+                      </div>
+                      <div class="form-group">
+                        <label class="form-label" for="contactMobile" data-i18n="contactMobile">Mobile Number</label>
+                        <input type="tel" id="contactMobile" class="form-control" placeholder="10-digit mobile" />
+                      </div>
+                    </div>
+
+                    <div class="form-group">
+                      <label class="form-label" for="contactSubject" data-i18n="contactSubject">Subject</label>
+                      <input type="text" id="contactSubject" class="form-control" required maxlength="200" />
+                    </div>
+
+                    <div class="form-group">
+                      <label class="form-label" for="contactMessage" data-i18n="contactMessage">Message (at least 10 characters)</label>
+                      <textarea id="contactMessage" class="form-control min-h-[110px]" required minlength="10" maxlength="2000"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-primary w-full" data-i18n="contactSubmit">Submit Enquiry</button>
+                  </form>
+                </div>
+              </div>
+
+              <div class="lg:col-span-5 space-y-6">
+                <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+                  <h2 class="text-lg font-bold text-slate-900 mb-3" data-i18n="helplinesTitle">Official Agricultural Helplines</h2>
+                  <ul class="space-y-3 text-sm">
+                    <li class="p-3 bg-emerald-50 rounded-xl border border-emerald-200">
+                      <strong class="block text-emerald-950">Kisan Call Centre (All India)</strong>
+                      <span class="text-emerald-800 font-bold">1800-180-1551 / 1551</span> (Toll-free, 6 AM – 10 PM)
+                    </li>
+                    <li class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                      <strong class="block text-slate-900">PM-KISAN Samman Nidhi Helpline</strong>
+                      <span class="text-slate-800 font-bold">155261 / 011-24300606</span>
+                    </li>
+                    <li class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                      <strong class="block text-slate-900">PMFBY Crop Insurance (Krishi Rakshak)</strong>
+                      <span class="text-slate-800 font-bold">14447</span>
+                    </li>
+                    <li class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                      <strong class="block text-slate-900">Telangana Agriculture / Rythu Vedika</strong>
+                      <span class="text-slate-800">Contact your Cluster AEO / Mandal Agriculture Office (MAO) or <a href="https://agri.telangana.gov.in/" target="_blank" rel="noopener noreferrer" class="underline text-emerald-800 font-semibold">agri.telangana.gov.in</a></span>
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+                  <h2 class="text-lg font-bold text-slate-900 mb-3" data-i18n="faqTitle">Frequently Asked Questions</h2>
+                  <div class="space-y-2 text-sm">
+                    <details class="p-2.5 bg-slate-50 rounded-lg border border-slate-200">
+                      <summary class="font-bold cursor-pointer">How accurate is AI leaf disease detection?</summary>
+                      <p class="mt-2 text-slate-700">Gemini Vision inspects visible leaf symptoms and distinguishes common diseases vs nutrient deficiencies, but it is a preliminary screening tool—confirm with your local AEO/KVK before spraying.</p>
+                    </details>
+                    <details class="p-2.5 bg-slate-50 rounded-lg border border-slate-200">
+                      <summary class="font-bold cursor-pointer">Are government scheme links official?</summary>
+                      <p class="mt-2 text-slate-700">Yes. All links point directly to official Central (.gov.in / jansamarth.in) and Telangana state portals or provide verified MeeSeva/CSC/Mandal instructions.</p>
+                    </details>
+                    <details class="p-2.5 bg-slate-50 rounded-lg border border-slate-200">
+                      <summary class="font-bold cursor-pointer">Why do mandi prices show Historical Reference?</summary>
+                      <p class="mt-2 text-slate-700">Live Agmarknet feeds require a configured DATA_GOV_API_KEY on the server. When unconfigured, RythuSathi transparently labels sample data and links directly to agmarknet.gov.in and enam.gov.in.</p>
+                    </details>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Admin Enquiries Review Section -->
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm" id="adminEnquiriesSection">
+              <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
+                <h2 class="text-lg font-bold text-slate-900" data-i18n="adminSectionTitle">Admin Enquiries Review</h2>
+                <button type="button" class="btn-secondary text-xs hidden" id="adminLogoutBtn" data-i18n="adminLogoutBtn">Lock Admin Panel</button>
+              </div>
+
+              <form id="adminAuthForm" class="flex items-end gap-3 flex-wrap mb-4">
+                <div class="form-group flex-1 min-w-[220px]">
+                  <label class="form-label text-xs" for="adminPasscodeInput" data-i18n="adminPasscodeLabel">Admin Passcode</label>
+                  <input type="password" id="adminPasscodeInput" class="form-control" minlength="8" required placeholder="Minimum 8 characters" />
+                </div>
+                <button type="submit" class="btn-primary text-xs" id="adminAuthSubmitBtn" data-i18n="adminLoginBtn">Unlock Admin Panel</button>
+              </form>
+              <p class="text-xs text-slate-600 mb-3" id="adminAuthHint"></p>
+
+              <div id="adminEnquiriesPanel" class="hidden">
+                <h3 class="text-sm font-bold text-slate-800 mb-3" data-i18n="adminEnquiriesHeading">Submitted Enquiries</h3>
+                <div id="adminEnquiriesList" class="space-y-3"></div>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Floating AI Assistant Trigger & Panel -->
+    <button type="button" class="floating-chat-trigger" id="floatingChatTrigger" aria-label="Open AI Farming Assistant">
+      <span aria-hidden="true">🤖</span>
+      <span data-i18n="navAssistant">AI Assistant</span>
+    </button>
+
+    <div class="chat-panel-container" id="chatPanel" role="dialog" aria-label="RythuSathi AI Assistant">
+      <div class="chat-header">
+        <div class="chat-title-group">
+          <h4 data-i18n="chatAssistantTitle">RythuSathi AI Assistant</h4>
+          <span class="chat-status-sub" data-i18n="chatStatus">Voice &amp; AI ready in 8 Indian languages</span>
+        </div>
+        <button type="button" class="chat-close-btn" id="closeChatBtn" aria-label="Close Assistant">✕</button>
+      </div>
+      <div class="chat-messages-area" id="chatMessagesBox"></div>
+      <form id="chatInputForm" class="p-3 bg-white border-t border-slate-200 flex items-center gap-2">
+        <button type="button" class="text-slate-500 hover:text-emerald-700 text-xl p-1" id="chatVoiceBtn" title="Speak to Assistant">🎙</button>
+        <input
+          type="text"
+          id="chatMessageInput"
+          class="form-control"
+          placeholder="Type your farming question or tap Speak..."
+          data-i18n-placeholder="aiInputPlaceholder"
+          autocomplete="off"
+        />
+        <button type="submit" class="btn-primary text-xs px-3" data-i18n="btnSend">Send</button>
+      </form>
+    </div>
+
+    <!-- Scheme Complete Details Modal (20-field layout + direct actions) -->
+    <div class="modal-overlay" id="schemeDetailModal" role="dialog" aria-modal="true" aria-labelledby="modalSchemeTitle">
+      <div class="modal-dialog max-w-2xl">
+        <div class="modal-header">
+          <div>
+            <h3 class="text-xl font-bold text-slate-900" id="modalSchemeTitle">Scheme Details</h3>
+            <div class="flex items-center gap-2 flex-wrap mt-1">
+              <span class="text-xs font-extrabold px-2.5 py-0.5 rounded" id="modalSchemeMatch">--</span>
+              <span class="text-xs font-bold text-slate-600" id="modalSchemeLevel">--</span>
+            </div>
+          </div>
+          <button type="button" class="text-slate-400 hover:text-slate-700 text-xl p-1" id="closeSchemeModalBtn" aria-label="Close">✕</button>
+        </div>
+
+        <div class="modal-body space-y-4 text-sm">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <button type="button" class="btn-listen" id="listenSchemeModalBtn"><span data-i18n="btnListen">🔊 Listen</span></button>
+            <button type="button" class="btn-secondary text-xs py-2 px-3 min-h-[38px]" id="modalCheckEligBtn" data-i18n="btnCheckEligibility">Check Eligibility</button>
+          </div>
+
+          <div id="modalEligSummaryBox" class="p-3 rounded-xl border text-xs"></div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
+            <div><strong class="text-xs uppercase text-slate-500 block" data-i18n="schemeDeptLabel">Department</strong><span id="modalSchemeDept"></span></div>
+            <div><strong class="text-xs uppercase text-slate-500 block" data-i18n="schemeStatusLabel">Current Application Status</strong><span id="modalSchemeStatus" class="font-bold text-emerald-900"></span></div>
+            <div><strong class="text-xs uppercase text-slate-500 block" data-i18n="schemeMaxBenefitLabel">Maximum Benefit Amount</strong><span id="modalSchemeMaxBenefit" class="font-bold"></span></div>
+            <div><strong class="text-xs uppercase text-slate-500 block" data-i18n="schemeChannelLabel">Application Channel</strong><span id="modalSchemeChannel"></span></div>
+            <div><strong class="text-xs uppercase text-slate-500 block" data-i18n="schemeStartLabel">Application Start Date</strong><span id="modalSchemeStart"></span></div>
+            <div><strong class="text-xs uppercase text-slate-500 block" data-i18n="schemeDeadlineLabel">Application Deadline</strong><span id="modalSchemeDeadline"></span></div>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-bold uppercase text-slate-500 mb-1" data-i18n="schemeDescLabel">Description</h4>
+            <p class="text-slate-800" id="modalSchemeDesc"></p>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-bold uppercase text-slate-500 mb-1" data-i18n="schemePurposeLabel">Purpose</h4>
+            <p class="text-slate-800" id="modalSchemePurpose"></p>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-bold uppercase text-slate-500 mb-1" data-i18n="schemeBenefits">Financial Assistance / Subsidy</h4>
+            <p class="text-slate-800" id="modalSchemeBenefits"></p>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-bold uppercase text-slate-500 mb-1" data-i18n="schemeEligibility">Eligibility Conditions</h4>
+            <p class="text-slate-800" id="modalSchemeEligibility"></p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs bg-emerald-50 p-3 rounded-xl border border-emerald-200">
+            <div><strong class="uppercase text-emerald-900 block" data-i18n="schemeCatLabel">Eligible Farmer Categories</strong><span id="modalSchemeCategories"></span></div>
+            <div><strong class="uppercase text-emerald-900 block" data-i18n="schemeLandLabel">Landholding Requirement</strong><span id="modalSchemeLand"></span></div>
+            <div><strong class="uppercase text-emerald-900 block" data-i18n="schemeCropsLabel">Applicable Crops</strong><span id="modalSchemeCrops"></span></div>
+          </div>
+
+          <div id="modalSchemeDocsSection">
+            <h4 class="text-xs font-bold uppercase text-slate-500 mb-1" data-i18n="schemeDocs">Required Documents</h4>
+            <ul id="modalSchemeDocs" class="space-y-1 list-disc pl-5 text-slate-700"></ul>
+          </div>
+
+          <div id="modalSchemeApplySection">
+            <h4 class="text-xs font-bold uppercase text-slate-500 mb-1" data-i18n="schemeApply">Application Procedure</h4>
+            <p class="text-slate-800" id="modalSchemeApply"></p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs pt-2 border-t border-slate-200">
+            <div><strong class="uppercase text-slate-500 block" data-i18n="schemeHelplineLabel">Department Helpline / Contact</strong><span id="modalSchemeHelpline"></span></div>
+            <div><strong class="uppercase text-slate-500 block" data-i18n="schemeVerifiedLabel">Last Verified Date &amp; Source</strong><span id="modalSchemeVerified"></span></div>
+          </div>
+        </div>
+
+        <div class="modal-footer flex-wrap">
+          <button type="button" class="btn-secondary text-xs" id="closeSchemeFooterBtn" data-i18n="closeLabel">Close</button>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn-secondary text-xs" id="modalSchemeGuidelinesLink" data-i18n="btnDownloadGuidelines">Download Official Guidelines ↗</a>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn-secondary text-xs hidden" id="modalSchemeTrackLink" data-i18n="btnTrackApp">Track Application ↗</a>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn-primary text-xs" id="modalSchemeLink" data-i18n="btnApplyOfficial">Apply on Official Website ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4-Step Farmer Registration Modal -->
+    <div class="modal-overlay" id="registerModal" role="dialog" aria-modal="true" aria-labelledby="regModalTitle">
+      <div class="modal-dialog max-w-lg">
+        <div class="modal-header">
+          <div>
+            <h3 class="text-xl font-bold text-slate-900" id="regModalTitle" data-i18n="regTitle">Create Farmer Profile</h3>
+            <p class="text-xs text-slate-500" data-i18n="regSubtitle">Quick 4-step setup for tailored farming advice.</p>
+          </div>
+          <button type="button" class="text-slate-400 hover:text-slate-700 text-xl p-1" id="closeRegModalBtn" aria-label="Close">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="flex items-center justify-between mb-6 pb-2 border-b border-slate-200">
+            <span class="text-sm font-bold text-emerald-800" id="wizardStepIndicator">Step 1 of 4</span>
+          </div>
+
+          <div id="stepPane1" class="space-y-4">
+            <div class="form-group">
+              <label class="form-label" for="regName" data-i18n="labelFullName">Full Name</label>
+              <input type="text" id="regName" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="regMobile" data-i18n="labelMobile">Mobile Number</label>
+              <input type="tel" id="regMobile" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="regLang">Language</label>
+              <select id="regLang" class="form-control">
+                <option value="en">English</option>
+                <option value="te">తెలుగు (Telugu)</option>
+                <option value="hi">हिन्दी (Hindi)</option>
+                <option value="ta">தமிழ் (Tamil)</option>
+                <option value="kn">ಕನ್ನಡ (Kannada)</option>
+                <option value="mr">मराठी (Marathi)</option>
+                <option value="ur">اردو (Urdu)</option>
+                <option value="bn">বাংলা (Bengali)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="stepPane2" class="space-y-4 hidden">
+            <div class="grid grid-cols-2 gap-3">
+              <div class="form-group">
+                <label class="form-label" for="regState" data-i18n="labelState">State</label>
+                <input type="text" id="regState" class="form-control" value="Telangana" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="regDistrict" data-i18n="labelDistrict">District</label>
+                <input type="text" id="regDistrict" class="form-control" value="Karimnagar" />
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="form-group">
+                <label class="form-label" for="regMandal" data-i18n="labelMandal">Mandal / Taluk</label>
+                <input type="text" id="regMandal" class="form-control" value="Choppadandi" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="regVillage" data-i18n="labelVillage">Village</label>
+                <input type="text" id="regVillage" class="form-control" value="Choppadandi" />
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="form-group">
+                <label class="form-label" for="regLand" data-i18n="labelLandArea">Land Area (Acres)</label>
+                <input type="number" id="regLand" class="form-control" value="3.5" step="0.25" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="regSoil" data-i18n="labelSoil">Soil Type</label>
+                <select id="regSoil" class="form-control"></select>
+              </div>
+            </div>
+          </div>
+
+          <div id="stepPane3" class="space-y-4 hidden">
+            <div class="form-group">
+              <label class="form-label" for="regCategory" data-i18n="labelFarmerCategory">Farmer Category</label>
+              <select id="regCategory" class="form-control"></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="regCrop" data-i18n="farmSummaryCrop">Primary Crop</label>
+              <input type="text" id="regCrop" class="form-control" value="Paddy (MTU 1010)" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="regIrrig" data-i18n="labelWater">Water Source / Irrigation</label>
+              <select id="regIrrig" class="form-control"></select>
+            </div>
+          </div>
+
+          <div id="stepPane4" class="space-y-4 hidden">
+            <div class="p-4 bg-emerald-50 rounded-xl border border-emerald-200">
+              <h4 class="text-base font-bold text-emerald-950 mb-2">Ready!</h4>
+              <p class="text-sm text-slate-700" id="regStep4Summary"></p>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary text-xs hidden" id="wizardBackBtn" data-i18n="btnBack">← Back</button>
+          <button type="button" class="btn-primary text-xs" id="wizardNextBtn" data-i18n="btnNext">Next Step →</button>
+          <button type="button" class="btn-primary text-xs hidden" id="wizardSubmitBtn" data-i18n="btnCompleteRegister">Save RythuSathi Profile</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/js/app.js"></script>
+  </body>
+</html>

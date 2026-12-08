@@ -1,0 +1,119 @@
+{
+  "entities": {
+    "FarmerProfile": {
+      "title": "FarmerProfile",
+      "description": "Registered farmer profile, farm land, soil, irrigation, and notification preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "mobile": { "type": "string", "maxLength": 25 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "state": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "district": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "mandal": { "type": "string", "maxLength": 80 },
+        "village": { "type": "string", "maxLength": 80 },
+        "landArea": { "type": "string", "maxLength": 20 },
+        "soilType": { "type": "string", "maxLength": 80 },
+        "primaryCrop": { "type": "string", "maxLength": 80 },
+        "irrigation": { "type": "string", "maxLength": 80 },
+        "waterPattern": { "type": "string", "maxLength": 80 },
+        "farmerCategory": { "type": "string", "maxLength": 80 },
+        "activities": { "type": "string", "maxLength": 200 },
+        "preferredLanguage": { "type": "string", "enum": ["en", "te", "hi", "ta", "kn", "mr", "ur", "bn"] },
+        "notifyWeather": { "type": "boolean" },
+        "notifySchemes": { "type": "boolean" },
+        "notifyMarket": { "type": "boolean" },
+        "notifyDisease": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "state", "district", "preferredLanguage", "createdAt", "updatedAt"]
+    },
+    "DiseaseScanRecord": {
+      "title": "DiseaseScanRecord",
+      "description": "AI crop disease detection scan result history for a farmer.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "cropSelected": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "cropIdentified": { "type": "string", "maxLength": 120 },
+        "diseaseName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "severity": { "type": "string", "maxLength": 80 },
+        "summary": { "type": "string", "maxLength": 1000 },
+        "language": { "type": "string", "maxLength": 10 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "cropSelected", "diseaseName", "createdAt"]
+    },
+    "ChatMessageRecord": {
+      "title": "ChatMessageRecord",
+      "description": "AI Assistant conversation message history for a farmer.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["user", "assistant"] },
+        "content": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "language": { "type": "string", "maxLength": 10 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "role", "content", "createdAt"]
+    },
+    "FarmerAlertRecord": {
+      "title": "FarmerAlertRecord",
+      "description": "Personalized alert state stored per farmer.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "category": { "type": "string", "enum": ["weather", "scheme", "disease", "market", "advisory"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "severity": { "type": "string", "enum": ["info", "warning", "danger", "success"] },
+        "read": { "type": "boolean" },
+        "source": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "category", "title", "description", "read", "createdAt", "updatedAt"]
+    },
+    "EnquiryRecord": {
+      "title": "EnquiryRecord",
+      "description": "Farmer feedback or contact enquiry submitted from the Contact Us page.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 160 },
+        "mobile": { "type": "string", "maxLength": 25 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["open", "reviewed", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "subject", "message", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/FarmerProfile" },
+      "description": "Private farmer profile and farm preferences isolated to the owner or admin."
+    },
+    "/users/{userId}/diseaseHistory/{scanId}": {
+      "schema": { "$ref": "#/entities/DiseaseScanRecord" },
+      "description": "History of crop disease scans owned by the farmer."
+    },
+    "/users/{userId}/chatHistory/{msgId}": {
+      "schema": { "$ref": "#/entities/ChatMessageRecord" },
+      "description": "AI Assistant conversation messages owned by the farmer."
+    },
+    "/users/{userId}/alerts/{alertId}": {
+      "schema": { "$ref": "#/entities/FarmerAlertRecord" },
+      "description": "Farmer notification and alert items with read/unread tracking."
+    },
+    "/enquiries/{enquiryId}": {
+      "schema": { "$ref": "#/entities/EnquiryRecord" },
+      "description": "Contact enquiries created by verified users, readable by owner or admin."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "RythuSathi - Smart Agriculture Advisory",
+  "description": "Smart Agriculture Awareness and Advisory Platform for farmers featuring crop and fertilizer recommendation, disease detection, weather advisories, mandi market prices, and government schemes in Telugu, English, and Hindi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
